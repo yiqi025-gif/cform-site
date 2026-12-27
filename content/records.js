@@ -10,9 +10,11 @@ CF.records = [
     intro: "From a remedy for illness to a ritual of everyday living.",
     facts: [
       ["Location", "Ningbo Hankyu, China"],
-      ["Floor area", "150 m²"],
+      ["Floor area", "122.77 m²"],
       ["Type", "Wellness and experiential retail"],
-      ["Scope", "Brand strategy, interior design and delivery"]
+      ["Scope", "Brand strategy, interior design and delivery"],
+      ["Design", "C FORM"],
+      ["Partner in China", "未至之境"]
     ],
     body: [
       "Qingyu Formae is a new wellness brand established under Hu Qing Yu Tang, a traditional Chinese medicine house with over a century of heritage. The project moves Chinese medicine away from something sought only in times of illness and makes it part of contemporary living.",
@@ -151,7 +153,7 @@ CF.records = [
     body: [
       "Bonbon Pottery is a retail brand built around the joy of making. Its name comes from a filled sweet, and from the small surprise of finding what is inside.",
       "Starting with no brand and no design guidelines, we assembled and led a multidisciplinary team to develop the identity, the interior and a retail framework that can be repeated. Painting pottery becomes something to share, in a room that is playful and easy to enter.",
-      "Five locations are now established across London. The framework adapts to each site while the experience stays the same."
+      "Seven locations are now established across London. The framework adapts to each site while the experience stays the same."
     ],
     visual: "Royal Wharf.",
     ground: "#a9908d",
