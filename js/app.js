@@ -29,6 +29,11 @@
     document.querySelector('meta[name=theme-color]').content = ground;
   };
 
+  /* the phone menu and foot are frosted glass in the project's own ground; C FORM blue on Research and About */
+  CF.setCard = r => {
+    const s = document.documentElement.style; s.setProperty('--card', r?.ground || '#002fa7'); s.setProperty('--card-ink', r?.ground ? '#111111' : '#ffffff');
+  };
+
   /* ---- templates ---- */
   const entry = (r, i) => `<li class="entry e-${i % 10}" data-id="${r.id}"><a href="#entry/${r.id}" aria-label="${esc(`${r.title}. ${CF.label(r)}, ${r.status}`)}"><span class="thumb" aria-hidden="true" style="--tone:${r.tone || r.ground || '#111318'}"><span class="thumb-in">${CF.media(r, undefined, { sizes: '(max-width: 899px) 28vw, 15vw' })}</span></span><span class="entry-text"><span class="line"><span class="entry-title" data-text="${esc(r.title)}">${esc(r.title)}</span></span><span class="entry-meta"><span class="line"><span>${esc(CF.label(r))}</span></span><span class="line"><span>${esc(r.status)}</span></span><span class="line mono"><span>No.${String(i + 1).padStart(2, '0')}</span></span></span></span></a></li>`;
   const arrow = '<svg viewBox="0 0 16 13" aria-hidden="true"><path d="M0 6.5h14M8.5 1l5.7 5.5L8.5 12"/></svg>';
@@ -154,7 +159,7 @@
     if (page === 'studies' && !CF.wide.matches && !CF.leaving) follow(H);
     if (moving) view.querySelectorAll('[data-drift]').forEach(d => { const r = d.parentElement.getBoundingClientRect(); if (r.bottom > -100 && r.top < H + 100) d.style.transform = `translateY(${((r.top + r.height / 2 - H / 2) / H * -7).toFixed(2)}%)`; });
     if (page === 'about') {
-      const parts = [...view.querySelectorAll('.about-section')], on = max > 0 && y >= max - 2 ? parts.at(-1) : parts.filter(s => s.getBoundingClientRect().top < H * (innerWidth < 900 && innerWidth < H ? .6 : .3)).at(-1);
+      const parts = [...view.querySelectorAll('.about-section')], on = max > 0 && y >= max - 2 ? parts.at(-1) : parts.filter(s => s.getBoundingClientRect().top < H * .3).at(-1);
       view.querySelectorAll('[data-to]').forEach(b => on && y > 60 && b.dataset.to === on.id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
       const side = view.querySelector('.about-side'); side.classList.toggle('gone', $('foot').getBoundingClientRect().top < side.firstElementChild.getBoundingClientRect().bottom + 12);
     }
@@ -196,7 +201,7 @@
     const section = to.r ? to.r.section : page;
     document.querySelectorAll('.nav a').forEach(a => a.hash === '#' + section ? a.setAttribute('aria-current', to.r ? 'true' : 'page') : a.removeAttribute('aria-current'));
     if (to.r) pages.entry(to.r); else if (page === 'exchange') pages.section(page); else pages[page]();
-    CF.setGround(...(page === 'about' ? ['#002fa7', '#ffffff'] : []));
+    CF.setGround(...(page === 'about' ? ['#002fa7', '#ffffff'] : [])); CF.setCard(to.r);
     document.title = to.r ? `${to.r.title} — C FORM` : page === 'practice' ? site.full : `${site.sections[page].label} — C FORM`;
     CF.head?.(to.r);
     if (page === 'practice') CF.gallery.open(!!$('opening'), arriving); else if (page !== 'studies') CF.setSlot(CF.pageTitle);

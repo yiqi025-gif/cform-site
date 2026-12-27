@@ -75,7 +75,7 @@
   };
   const tell = (p, first) => {
     /* each project has its own ground; words stay dark on all of them */
-    CF.setGround(p.r.ground || CF.site.sections.practice.ground);
+    CF.setGround(p.r.ground || CF.site.sections.practice.ground); CF.setCard(p.r);
     if (!gallery.classList.contains('arriving')) prepare(); $('count').textContent = two(at + 1); $('study-link').href = `#entry/${p.r.id}`; $('study-link').setAttribute('aria-label', `View the project: ${p.r.title}`);
     $('study-credit').textContent = about(p);
     if (first || $('study-title').dataset.id !== p.r.id) {
