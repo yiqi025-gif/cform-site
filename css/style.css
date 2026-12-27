@@ -269,7 +269,7 @@ html:has([data-page=about]), [data-page=about], [data-page=about] .view { overfl
   .scroll-hint { display: none; }
   .menu { display: block; position: fixed; z-index: 50; left: 18.03vw; bottom: 10px; width: 63.94vw; height: 34px; border-radius: 17px; background: #000; color: #fff; overflow: hidden; transition: left .45s cubic-bezier(.16,1,.3,1), width .45s cubic-bezier(.16,1,.3,1), height .45s cubic-bezier(.16,1,.3,1), opacity .25s, visibility .25s; }
   .menu.open { left: 8px; width: calc(100vw - 16px); height: min(430px, 100svh - 20px); }
-  #menu-button { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; font-size: 12px; font-weight: 500; transition: left .3s, right .3s, bottom .3s, background .3s, color .3s; outline-offset: -4px; border-radius: 17px; }
+  #menu-button { z-index: 1; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; font-size: 12px; font-weight: 500; transition: left .3s, right .3s, bottom .3s, background .3s, color .3s; outline-offset: -4px; border-radius: 17px; }
   .menu.open #menu-button { left: 28px; right: 28px; bottom: 12px; background: #fff; color: #000; }
   .menu-body { position: absolute; left: 0; bottom: 0; width: calc(100vw - 16px); height: min(430px, 100svh - 20px); padding: 28px 28px 64px; display: flex; flex-direction: column; justify-content: space-between; opacity: 0; transition: opacity .15s; font-size: 12px; --soft: #a6a6a6; --dot: #fff; } .menu.open .menu-body { opacity: 1; transition: opacity .3s .22s; }
   .foot-nav { display: block; }
