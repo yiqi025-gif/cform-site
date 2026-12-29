@@ -211,7 +211,7 @@
     scrollTo({ top: restore || 0, behavior: 'instant' }); reveal(); if (page === 'studies') watch(); tick();
     /* coming back returns to where the reader was; a new visit goes to the part the link names */
     if (to.anchor && (restore === undefined || !history.state)) $(to.anchor)?.scrollIntoView();
-    history.replaceState({ seen: 1 }, '');
+    history.replaceState({ seen: 1 }, ''); CF.visited?.(to);
   }
   /* an open image carries through to the record it belongs to */
   function carry(to) {
